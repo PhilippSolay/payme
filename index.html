@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Pay Philipp Solay</title>
+  <meta name="description" content="Send money to Philipp Solay — Wise, USD, EUR, IDR." />
+  <meta name="color-scheme" content="dark" />
+  <style>
+    :root {
+      /* Anthropic-style warm dark mode */
+      --bg: #1f1e1d;
+      --bg-elev: #262624;
+      --card: #262624;
+      --card-hover: #302f2c;
+      --border: #3a3835;
+      --text: #f5f4ee;
+      --text-dim: #a8a49a;
+      --text-faint: #7c7970;
+      --accent: #cc785c;
+      --accent-dim: #99503b;
+      --accent-soft: rgba(204, 120, 92, 0.14);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 8px 30px rgba(0,0,0,0.28);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(1200px 600px at 50% -10%, rgba(204,120,92,0.10), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+    .wrap {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(160deg, var(--accent), #6b4230);
+      border: 2px solid var(--border);
+      overflow: hidden;
+      font-size: 34px;
+      font-weight: 600;
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    h1 { font-size: 27px; font-weight: 500; letter-spacing: -0.01em; font-family: ui-serif, Georgia, "Times New Roman", serif; }
+    .email {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 5px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--bg-elev);
+      color: var(--text-dim);
+      font-size: 13.5px;
+      text-decoration: none;
+      transition: border-color .15s ease, color .15s ease;
+    }
+    .email:hover { border-color: var(--accent-dim); color: var(--text); }
+    .email svg { color: var(--accent); }
+    .subtitle { color: var(--text-dim); font-size: 15px; margin-top: 16px; }
+
+    /* Cards */
+    .methods { display: flex; flex-direction: column; gap: 12px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color .2s ease, background .2s ease;
+    }
+    .card.open { border-color: var(--accent-dim); }
+    .card-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      background: none;
+      border: 0;
+      color: inherit;
+      cursor: pointer;
+      text-align: left;
+      font: inherit;
+    }
+    .card-head:hover { background: var(--card-hover); }
+    .method-icon {
+      width: 40px; height: 40px;
+      border-radius: 11px;
+      display: grid; place-items: center;
+      background: var(--accent-soft);
+      color: var(--accent);
+      flex-shrink: 0;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+    }
+    .method-meta { flex: 1; min-width: 0; }
+    .method-name { font-size: 16px; font-weight: 600; }
+    .method-sub { font-size: 13px; color: var(--text-dim); margin-top: 1px; }
+    .chevron {
+      color: var(--text-faint);
+      flex-shrink: 0;
+      transition: transform .25s ease;
+    }
+    .card.open .chevron { transform: rotate(180deg); color: var(--accent); }
+
+    .card-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows .28s ease;
+    }
+    .card.open .card-body { grid-template-rows: 1fr; }
+    .card-body-inner { overflow: hidden; }
+    .body-pad { padding: 4px 18px 18px; }
+
+    .note {
+      font-size: 13px;
+      color: var(--text-dim);
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .note strong { color: var(--text); font-weight: 600; }
+
+    .qr {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .qr img {
+      width: 200px;
+      max-width: 62%;
+      aspect-ratio: 1;
+      border-radius: 12px;
+      background: #fff;
+      padding: 10px;
+      display: block;
+      margin: 0 auto 8px;
+      box-shadow: var(--shadow);
+    }
+    .qr-cap {
+      font-size: 12px;
+      color: var(--text-faint);
+    }
+
+    .subhead {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-faint);
+      margin: 14px 0 8px;
+      font-weight: 600;
+    }
+    .subhead:first-child { margin-top: 0; }
+
+    /* Copy rows */
+    .row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      cursor: pointer;
+      text-align: left;
+      color: inherit;
+      font: inherit;
+      transition: border-color .15s ease, background .15s ease;
+    }
+    .row:hover { border-color: var(--accent-dim); background: var(--card-hover); }
+    .row:active { transform: scale(0.995); }
+    .row-meta { flex: 1; min-width: 0; }
+    .row-label { font-size: 12px; color: var(--text-dim); margin-bottom: 2px; }
+    .row-value {
+      font-size: 15px;
+      font-weight: 550;
+      font-variant-numeric: tabular-nums;
+      word-break: break-word;
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+      letter-spacing: 0.01em;
+    }
+    .row.plain .row-value { font-family: inherit; font-weight: 500; }
+    .copy-ind {
+      flex-shrink: 0;
+      color: var(--text-faint);
+      display: grid; place-items: center;
+      width: 22px; height: 22px;
+      transition: color .15s ease;
+    }
+    .row:hover .copy-ind { color: var(--accent); }
+    .row.copied { border-color: var(--accent); }
+    .row.copied .copy-ind { color: var(--accent); }
+
+    footer {
+      text-align: center;
+      color: var(--text-faint);
+      font-size: 12px;
+      margin-top: 36px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--accent);
+      color: #241108;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 400px) {
+      .wrap { padding: 28px 14px 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="avatar" id="avatar">
+        <img src="photo.jpg" alt="Philipp Solay" onerror="this.remove()" />
+        <span aria-hidden="true">PS</span>
+      </div>
+      <h1>Philipp Solay</h1>
+      <a class="email" href="mailto:philipp.solay@gmail.com">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        philipp.solay@gmail.com
+      </a>
+      <p class="subtitle">Choose how you'd like to send money</p>
+    </header>
+
+    <main class="methods" id="methods"></main>
+
+    <footer>Tap any detail to copy it.</footer>
+  </div>
+
+  <div class="toast" id="toast">Copied</div>
+
+  <script>
+    // ---- Payment methods data ----
+    const METHODS = [
+      {
+        id: "wise",
+        badge: "Wise",
+        name: "Wise",
+        sub: "Instant if you also use Wise",
+        note: "Fastest option. Scan the code in your Wise app, or send to my Wisetag below — no bank details needed.",
+        qr: "wise-qr.png",
+        qrCaption: "Scan with the Wise app to pay",
+        sections: [
+          { rows: [
+            { label: "Wisetag", value: "@philipps539", plain: true },
+          ]},
+        ],
+      },
+      {
+        id: "usd",
+        badge: "USD",
+        name: "US Dollar",
+        sub: "US bank transfer or SWIFT",
+        note: "From a <strong>US bank</strong>: use the routing + account number (ACH or wire). From <strong>outside the US</strong>: make an international SWIFT transfer using the SWIFT/BIC.",
+        sections: [
+          { title: "Account holder", rows: [
+            { label: "Name", value: "Philipp Solay", plain: true },
+            { label: "Account type", value: "Checking", plain: true },
+          ]},
+          { title: "From a US bank (ACH / wire)", rows: [
+            { label: "Routing number", value: "026073150" },
+            { label: "Account number", value: "822000196620" },
+          ]},
+          { title: "From outside the US (SWIFT)", rows: [
+            { label: "SWIFT / BIC", value: "CMFGUS33" },
+            { label: "Account number", value: "822000196620" },
+          ]},
+          { title: "Bank", rows: [
+            { label: "Bank name & address", value: "Community Federal Savings Bank, 89-16 Jamaica Ave, Woodhaven, NY, 11421, United States", plain: true },
+          ]},
+        ],
+      },
+      {
+        id: "eur",
+        badge: "EUR",
+        name: "Euro",
+        sub: "SEPA transfer or SWIFT",
+        note: "From within <strong>SEPA</strong>: a normal bank transfer to the IBAN. From <strong>outside SEPA</strong>: an international SWIFT transfer.",
+        sections: [
+          { title: "Account holder", rows: [
+            { label: "Name", value: "Philipp Solay", plain: true },
+          ]},
+          { title: "Transfer details", rows: [
+            { label: "IBAN", value: "BE38 9671 8109 0272" },
+            { label: "SWIFT / BIC (outside SEPA)", value: "TRWIBEB1XXX" },
+          ]},
+          { title: "Bank", rows: [
+            { label: "Bank name & address", value: "Wise, Rue du Trône 100, 3rd floor, Brussels, 1050, Belgium", plain: true },
+          ]},
+        ],
+      },
+      {
+        id: "idr",
+        badge: "IDR",
+        name: "Indonesian Rupiah",
+        sub: "Permata Bank transfer",
+        note: "Local transfer to my <strong>Permata Bank</strong> account.",
+        sections: [
+          { rows: [
+            { label: "Name", value: "Philipp Solay", plain: true },
+            { label: "Bank", value: "Permata", plain: true },
+            { label: "Account number", value: "4125197723" },
+          ]},
+        ],
+      },
+    ];
+
+    // ---- Render ----
+    const copyIcon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+    const checkIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+    const chevronIcon = '<svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
+
+    const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+    function rowHTML(row) {
+      return `<button class="row ${row.plain ? "plain" : ""}" data-copy="${esc(row.value)}">
+        <span class="row-meta">
+          <span class="row-label">${esc(row.label)}</span>
+          <span class="row-value">${esc(row.value)}</span>
+        </span>
+        <span class="copy-ind">${copyIcon}</span>
+      </button>`;
+    }
+
+    function cardHTML(m) {
+      const sections = m.sections.map(sec =>
+        (sec.title ? `<div class="subhead">${esc(sec.title)}</div>` : "") +
+        sec.rows.map(rowHTML).join("")
+      ).join("");
+      return `<section class="card" data-id="${m.id}">
+        <button class="card-head" aria-expanded="false">
+          <span class="method-icon">${esc(m.badge)}</span>
+          <span class="method-meta">
+            <span class="method-name">${esc(m.name)}</span>
+            <span class="method-sub">${esc(m.sub)}</span>
+          </span>
+          ${chevronIcon}
+        </button>
+        <div class="card-body"><div class="card-body-inner"><div class="body-pad">
+          ${m.note ? `<div class="note">${m.note}</div>` : ""}
+          ${m.qr ? `<div class="qr"><img src="${esc(m.qr)}" alt="Wise QR code" loading="lazy" />${m.qrCaption ? `<div class="qr-cap">${esc(m.qrCaption)}</div>` : ""}</div>` : ""}
+          ${sections}
+        </div></div></div>
+      </section>`;
+    }
+
+    const container = document.getElementById("methods");
+    container.innerHTML = METHODS.map(cardHTML).join("");
+
+    // ---- Accordion ----
+    container.querySelectorAll(".card-head").forEach(head => {
+      head.addEventListener("click", () => {
+        const card = head.closest(".card");
+        const isOpen = card.classList.contains("open");
+        card.classList.toggle("open", !isOpen);
+        head.setAttribute("aria-expanded", String(!isOpen));
+      });
+    });
+
+    // ---- Copy ----
+    const toast = document.getElementById("toast");
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 1400);
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch (_) {}
+        document.body.removeChild(ta);
+        return ok;
+      }
+    }
+
+    container.querySelectorAll(".row").forEach(row => {
+      row.addEventListener("click", async () => {
+        const text = row.getAttribute("data-copy");
+        const ok = await copyText(text);
+        if (!ok) { showToast("Couldn't copy"); return; }
+        const ind = row.querySelector(".copy-ind");
+        const original = ind.innerHTML;
+        ind.innerHTML = checkIcon;
+        row.classList.add("copied");
+        showToast("Copied to clipboard");
+        setTimeout(() => { ind.innerHTML = original; row.classList.remove("copied"); }, 1400);
+      });
+    });
+  </script>
+</body>
+</html>
