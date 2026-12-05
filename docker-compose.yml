@@ -1,0 +1,22 @@
+name: payme
+
+services:
+  payme:
+    image: nginx:alpine
+    container_name: payme
+    restart: unless-stopped
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+    networks:
+      - proxy
+    labels:
+      - traefik.docker.network=proxy
+      - traefik.enable=true
+      - traefik.http.routers.payme.entrypoints=websecure
+      - traefik.http.routers.payme.rule=Host(`pay.solay.cloud`)
+      - traefik.http.routers.payme.tls.certresolver=mytlschallenge
+      - traefik.http.services.payme.loadbalancer.server.port=80
+
+networks:
+  proxy:
+    external: true
